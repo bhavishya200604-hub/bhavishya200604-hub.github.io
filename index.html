@@ -92,7 +92,10 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 @media(max-width:640px){.shots,.steps,.road,.doors,.likes,.proj{grid-template-columns:minmax(0,1fr)}.hero .in{padding-top:270px}.hero video{height:56%}.hero::after{background:linear-gradient(transparent 25%,rgba(7,11,18,.6) 42%,var(--night) 56%)}.list button{grid-template-columns:88px minmax(0,1fr)}.list img{width:88px}
 .stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid #c5cff2}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav,.hero,.facts,#films,#gtrl,#gtrl2,#projects,.print,footer{display:none}.band{padding:0 0 16px}.next{background:#fff;color:#000}.next *{color:#000!important}body{font-size:11px}.cv{grid-template-columns:1.6fr 1fr}#resume::before{content:"Bhavishya";font:600 30px "Space Grotesk",sans-serif}}
+@media print{@page{margin:14mm}nav,.hero,#about,#films,#gtrl,#gtrl2,#links,.pick,.proj .pic,.proj .word,.proj .links,.print,footer,#projects .lead,.likes{display:none}
+main{display:flex;flex-direction:column}#projects{order:1}#future{order:2}.band{padding:0 0 14px;background:#fff!important}body{font-size:10.5px;line-height:1.45}h2{font-size:18px}.cv{grid-template-columns:1.6fr 1fr;gap:24px;margin-top:10px}.cv h3{font-size:14px;margin-bottom:8px;padding-bottom:4px;border-width:1px}.cv section+section{margin-top:12px}.job{margin-bottom:8px;break-inside:avoid}.job b{font-size:11.5px}.job em,dd{font-size:10px;margin-bottom:4px}
+.proj{display:block;padding:7px 0;break-inside:avoid}.proj h3{font-size:12.5px}.proj .meta{font-size:10px;margin:0 0 2px}.proj p{margin:0;max-width:none}.next *{color:#000!important}.next .lead{font-size:11px;max-width:none}.road{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}.road li{font-size:10px}.road b{font-size:11.5px}}
+.only{display:none}@media print{.only{display:block;margin:0 0 10px;max-width:none}.only b{display:block;font:600 30px/1.1 "Space Grotesk",sans-serif}}
 </style>
 </head>
 <body>
@@ -189,6 +192,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 </div></section>
 
 <section class="band pale" id="resume"><div class="in">
+  <p class="only"><b>Bhavishya</b>Mechanical engineering, simulation, scientific machine learning, quantitative finance. Haryana, India<br>bhavishya200604-hub.github.io &nbsp; linkedin.com/in/bhavishya-846a84383 &nbsp; github.com/bhavishya200604-hub &nbsp; huggingface.co/Bhavi7shya</p>
   <h2>Resume</h2>
   <button class="print" type="button" id="paper">Print or save as PDF</button>
   <div class="cv">
