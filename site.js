@@ -1,4 +1,5 @@
-import { startFlow } from "./flow.js?v=4";
+import { startFlow } from "./flow.js?v=5";
+import { startMaths } from "./maths.js?v=5";
 const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const nb = t => t.replace(/(\d) (?=%)/g, "$1\u00a0");
 const heat = [[61, 92, 255], [23, 184, 255], [255, 230, 207], [255, 138, 53], [255, 51, 80]];
@@ -118,6 +119,8 @@ const seen = new IntersectionObserver(es => es.forEach(({ isIntersecting: on, ta
 }), { threshold: .3 });
 [$("dots"), $("cloud"), ...document.querySelectorAll("[data-n]")].forEach(x => seen.observe(x));
 let wait, wide = innerWidth; addEventListener("resize", () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (played.has($("dots"))) dots($("dots"), 1); if (played.has($("cloud"))) cloud($("cloud"), 1); }, 200); });
+
+startMaths({ calm });
 
 // where the reader is; the small menu closes after a choice
 const tabs = [...document.querySelectorAll(".bar nav > a[href^='#']:not(.me)")], parts = tabs.map(a => $(a.hash.slice(1)));

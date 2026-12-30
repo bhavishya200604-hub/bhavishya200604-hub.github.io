@@ -16,12 +16,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Geist:wght@400..600&display=swap">
 <meta name="theme-color" content="#06070d">
-<link rel="stylesheet" href="site.css?v=4">
-<link rel="modulepreload" href="flow.js?v=4">
+<link rel="stylesheet" href="site.css?v=5">
+<link rel="modulepreload" href="flow.js?v=5">
 </head>
 <body>
-<div class="bar"><nav aria-label="Sections"><a class="me" href="#top"><i></i>Bhavishya</a><a href="#about">About</a><a href="#films">Films</a><a href="#gtrl">GTRL-Alpha</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#future">Future</a><a href="#links">Links</a><button id="menu" type="button" popovertarget="sheet">Menu</button><a class="cta" href="https://www.linkedin.com/in/bhavishya-846a84383" target="_blank" rel="noopener">LinkedIn</a></nav></div>
-<div id="sheet" popover><a href="#about">About</a><a href="#films">Films</a><a href="#gtrl">GTRL-Alpha</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#future">Future</a><a href="#links">Links</a></div>
+<div class="bar"><nav aria-label="Sections"><a class="me" href="#top"><i></i>Bhavishya</a><a href="#about">About</a><a href="#films">Films</a><a href="#maths">Mathematics</a><a href="#gtrl">GTRL-Alpha</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#future">Future</a><a href="#links">Links</a><button id="menu" type="button" popovertarget="sheet">Menu</button><a class="cta" href="https://www.linkedin.com/in/bhavishya-846a84383" target="_blank" rel="noopener">LinkedIn</a></nav></div>
+<div id="sheet" popover><a href="#about">About</a><a href="#films">Films</a><a href="#maths">Mathematics</a><a href="#gtrl">GTRL-Alpha</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#future">Future</a><a href="#links">Links</a></div>
 
 <header class="hero" id="top">
   <canvas id="air" aria-hidden="true"></canvas>
@@ -58,6 +58,43 @@
     <div class="now" aria-live="polite"><h3 id="ftitle"></h3><p id="ftext"></p><div><button class="small" id="back" type="button" aria-label="Previous film">←</button><button class="small" id="on" type="button" aria-label="Next film">→</button></div></div>
     <div class="reel" id="flist"></div></div>
   <noscript><p>The film list needs JavaScript.</p></noscript>
+</div></section>
+
+<section class="band" id="maths" style="padding-top:0"><div class="in">
+  <h2>The mathematics underneath</h2>
+  <p class="lead">Beside engineering I study quantum mechanics and functional analysis, with an NPTEL certificate in each. The two experiments below are computed live in your browser, so change them.</p>
+  <div class="lab">
+    <div class="tile t-wave">
+      <canvas id="wave" role="img" aria-label="A quantum wave packet meeting a wall, solved live"></canvas>
+      <div class="under2">
+        <div><h3 id="wtitle">A particle goes through two slits at once</h3><p id="wtext"></p></div>
+        <div class="dials"><div class="pick" role="group" aria-label="Choose the wall"><button class="small" type="button" data-wave="two" aria-pressed="true">Two slits</button><button class="small" type="button" data-wave="one" aria-pressed="false">One slit</button><button class="small" type="button" data-wave="through" aria-pressed="false">Solid wall</button><button class="small" type="button" id="whold">Pause</button></div>
+        <dl class="read"><div><dt>Chance of passing the wall</dt><dd id="wpass">0.0 %</dd></div><div><dt>All chances together, as a check</dt><dd id="wsum">100.0 %</dd></div></dl></div>
+      </div>
+      <p class="law">Schrödinger’s equation: <i>iħ</i> ∂<i>ψ</i>/∂<i>t</i> = −(<i>ħ</i>²/2<i>m</i>) ∇²<i>ψ</i> + <i>Vψ</i></p>
+    </div>
+    <div class="tile t-curve">
+      <h3>A whole curve is one point in a space of functions</h3>
+      <p>Functional analysis treats a function as a point in a space with infinitely many directions. Keep only a few waves, and the nearest point you can reach is the projection: no other mix of those waves comes closer. Draw your own curve.</p>
+      <canvas id="curve" role="img" aria-label="A curve and its best approximation by a few cosine waves; draw on it to change the curve"></canvas>
+      <div class="slide"><label for="modes" id="nsay">12 waves</label><input id="modes" type="range" min="1" max="60" value="12"><button class="small" type="button" id="again">Reset</button></div>
+    </div>
+    <div class="tile t-tri">
+      <h3>Pythagoras still holds there</h3>
+      <svg id="tri" viewBox="0 0 360 212" aria-hidden="true"></svg>
+      <p>Curve² = kept² + missing²<br><b>100 % = <span id="pk">0 %</span> + <span id="pl">0 %</span></b></p>
+      <p class="keys"><span><i style="background:#7fe0ff"></i>kept by the waves</span><span><i style="background:#ffd0a6"></i>still missing</span></p>
+    </div>
+  </div>
+  <h3 class="sub" style="margin-top:clamp(56px,7vw,96px)">Where it works in my projects</h3>
+  <ul class="uses">
+    <li><b>Functional analysis</b>In my work on physics-informed networks, I bound the error in the norm of a function space.</li>
+    <li><b>Projection onto modes</b>The pressure waves in my combustor model are projected onto its acoustic modes, the same idea as the curve above.</li>
+    <li><b>Complex analysis</b>The argument principle counts the roots in a region of the complex plane, so I know that no wave in that region is missed.</li>
+    <li><b>Proofs</b>My manuscript on wall turbulence states five propositions and proves each one.</li>
+    <li><b>Adjoint equations</b>One linear solve gives the effect of every shape parameter of a nozzle at once.</li>
+    <li><b>Curved space-time</b>Schwarzschild’s and Kerr’s exact solutions of Einstein’s equations drive the black holes in AeroSynapse.</li>
+  </ul>
 </div></section>
 
 <section class="fin" id="gtrl"><div class="in">
@@ -153,7 +190,7 @@
     <li><b>Let time judge GTRL-Alpha</b>Keep the paper ledger running on days no model has seen, and claim nothing before it does.</li>
     <li><b>Networks where they pay</b>Use learned models for the many-query jobs they win, with a verified solver as the referee.</li>
   </ul>
-  <div class="likes"><h3 class="sub">What I enjoy</h3><ul><li>Project Euler problems</li><li>Laplace and Fourier transforms</li><li>Quantum mechanics</li><li>Mathematical physics</li><li>Machine-learning research</li><li>A good quiz</li></ul></div>
+  <div class="likes"><h3 class="sub">What I enjoy</h3><ul><li>Project Euler problems</li><li>Laplace and Fourier transforms</li><li>Quantum mechanics</li><li>Functional analysis</li><li>Mathematical physics</li><li>Advances in mathematics</li><li>Machine-learning research</li><li>A good quiz</li></ul></div>
 </div></section>
 
 <section class="touch" id="links"><div class="in">
@@ -171,6 +208,6 @@
 </main>
 <footer><div><p>Planet pictures in the space films: Solar System Scope, CC BY 4.0. Orbits: NASA JPL.</p><p>The engineering results are research and design studies, not certified for use. The financial model is not investment advice.</p></div></footer>
 <dialog id="view"><button class="small" type="button" id="shut">Close</button><img id="vimg" alt=""><p id="vsay"></p></dialog>
-<script type="module" src="site.js?v=4"></script>
+<script type="module" src="site.js?v=5"></script>
 </body>
 </html>
