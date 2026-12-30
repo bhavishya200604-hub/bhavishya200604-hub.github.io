@@ -11,7 +11,6 @@ export class Curve {
   set(g) { for (let i = 0; i < this.n; i++) this.f[i] = g((i + .5) / this.n); this.solve(); }
   solve() { const { n, f, c } = this; for (let k = 0; k < n; k++) { let s = 0; for (let i = 0; i < n; i++) s += f[i] * Math.cos(k * Math.PI * (i + .5) / n); c[k] = s * Math.sqrt((k ? 2 : 1) / n); } }
   best(N) { const { n, c } = this, p = new Float64Array(n); for (let k = 0; k < N; k++) { const a = c[k] * Math.sqrt((k ? 2 : 1) / n); for (let i = 0; i < n; i++) p[i] += a * Math.cos(k * Math.PI * (i + .5) / n); } return p; }
-  kept(N) { let a = 0, b = 0; this.c.forEach((v, k) => { b += v * v; if (k < N) a += v * v; }); return b ? a / b : 1; }
 }
 
 export function startMaths({ calm }) {
@@ -26,7 +25,7 @@ function quantum($, calm) {
     one: ["With one slit, the stripes disappear", "The same particle, the same speed, but only one way through. Nothing is left to interfere with, so the screen records a single broad patch."],
     through: ["A particle passes a wall it cannot climb", "The wall is higher than the energy of the particle. A ball would always bounce back. A quantum wave fades inside the wall but does not reach zero, so a small part comes out on the far side: tunnelling."]
   };
-  const work = new Worker("quantum.js?v=5"), LOOK = 235;   // LOOK: a good moment for a still picture
+  const work = new Worker("quantum.js?v=6"), LOOK = 235;   // LOOK: a good moment for a still picture
   let kind = "two", id = 0, nx, ny, buf, im, seen = false, run = !calm, raf = 0, last = 0, tick = 0, busy = false, size = 0;
   const fresh = () => {
     const r = cv.getBoundingClientRect(); size = r.width; ny = innerWidth < 700 ? 104 : 128; nx = Math.max(140, Math.min(320, Math.round(ny * r.width / Math.max(1, r.height))));
@@ -69,11 +68,7 @@ function waves($, calm) {
     x.fillStyle = "rgba(255,70,90,.26)"; x.beginPath(); for (let i = 0; i < c.n; i++) x.lineTo(X(i), Y(c.f[i])); for (let i = c.n; i--;) x.lineTo(X(i), Y(best[i])); x.fill("evenodd");
     x.lineJoin = "round"; x.strokeStyle = "rgba(255,255,255,.62)"; x.lineWidth = 2; line(c.f); x.stroke();
     const g = x.createLinearGradient(0, 0, W, 0); heat.forEach((h, i) => g.addColorStop(i / 4, `rgb(${h})`)); x.strokeStyle = g; x.lineWidth = 4.5; line(best); x.stroke();
-    const k = c.kept(N), a = Math.sqrt(k), b = Math.sqrt(Math.max(0, 1 - k)), one = v => (100 * v).toFixed(1) + " %";
-    $("nsay").textContent = N === 1 ? "1 wave" : N + " waves"; $("pk").textContent = one(k); $("pl").textContent = one(1 - k);
-    // the right angle lies on the half circle over the curve's own length (Thales); lengths are true to scale
-    const L = 300, x0 = 30, y0 = 176, px = x0 + L * k, py = y0 - L * a * b, S = $("tri");
-    S.innerHTML = `<path d="M${x0} ${y0}A${L / 2} ${L / 2} 0 0 1 ${x0 + L} ${y0}" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.5" stroke-dasharray="3 6"/><path d="M${x0} ${y0}L${px} ${py}L${x0 + L} ${y0}Z" fill="#fff" fill-opacity=".14"/><path d="M${x0} ${y0}H${x0 + L}" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${x0} ${y0}L${px} ${py}" stroke="#7fe0ff" stroke-width="5" stroke-linecap="round"/><path d="M${px} ${py}L${x0 + L} ${y0}" stroke="#ffd0a6" stroke-width="5" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="8" fill="#fff"/><text x="${x0 + L / 2}" y="${y0 + 26}" text-anchor="middle">your curve</text>`;
+    $("nsay").textContent = N === 1 ? "1 wave" : N + " waves";
   }
   slide.oninput = paint;
   let hand = null;

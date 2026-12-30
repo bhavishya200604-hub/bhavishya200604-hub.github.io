@@ -1,5 +1,5 @@
-import { startFlow } from "./flow.js?v=5";
-import { startMaths } from "./maths.js?v=5";
+import { startFlow } from "./flow.js?v=6";
+import { startMaths } from "./maths.js?v=6";
 const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const nb = t => t.replace(/(\d) (?=%)/g, "$1\u00a0");
 const heat = [[61, 92, 255], [23, 184, 255], [255, 230, 207], [255, 138, 53], [255, 51, 80]];
